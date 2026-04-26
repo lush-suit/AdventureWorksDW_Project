@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="oledb_aw_dw"
+  DTS:DTSID="{D63A2D5A-BA33-409E-8AC2-BA5F46E96E12}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=aw_dw;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Adventure_Works_ETL-{D63A2D5A-BA33-409E-8AC2-BA5F46E96E12}(localdb)\MSSQLLocalDB.aw_dw;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

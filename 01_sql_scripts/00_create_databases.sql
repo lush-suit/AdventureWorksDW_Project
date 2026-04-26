@@ -1,0 +1,22 @@
+USE [master];
+GO
+
+IF DB_ID('aw_staging') IS NULL CREATE DATABASE aw_staging;
+IF DB_ID('aw_dw')      IS NULL CREATE DATABASE aw_dw;
+GO
+
+USE aw_dw;
+GO
+
+IF SCHEMA_ID('dim')    IS NULL EXEC('CREATE SCHEMA dim');
+IF SCHEMA_ID('fact')   IS NULL EXEC('CREATE SCHEMA fact');
+IF SCHEMA_ID('bridge') IS NULL EXEC('CREATE SCHEMA bridge');
+IF SCHEMA_ID('etl')    IS NULL EXEC('CREATE SCHEMA etl');
+GO
+
+USE aw_staging;
+GO
+
+IF SCHEMA_ID('stg') IS NULL EXEC('CREATE SCHEMA stg');
+IF SCHEMA_ID('etl') IS NULL EXEC('CREATE SCHEMA etl');
+GO
