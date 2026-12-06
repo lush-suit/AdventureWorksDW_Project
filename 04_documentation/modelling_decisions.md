@@ -55,6 +55,11 @@ that row to SUCCESS/FAILED with rows_inserted populated on completion.
 This provides operational visibility, idempotency tracking, and a basis
 for runtime analysis at write-up time.
 
+Row-level lineage: every dimension row loaded by ETL carries etl_batch_id, 
+stamped via a Derived Column from the package's captured batch ID. This 
+links any DW row to its originating etl.load_audit record. Sentinel
+rows carry NULL, as they're created by DDL rather than ETL.
+
 ### Idempotency
 All dimension packages designed for safe re-execution. Re-running
 pkg_dim_currency on populated data inserts 0 rows: Lookup transform
