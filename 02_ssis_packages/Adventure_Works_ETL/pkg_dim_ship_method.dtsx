@@ -1,0 +1,1081 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/26/2026 1:50:01 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MONIKA"
+  DTS:CreatorName="MONIKA\mucha"
+  DTS:DTSID="{7CF4E96E-9231-4A77-831D-50D2913455D5}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2057"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="24"
+  DTS:VersionGUID="{93E4CA24-B0A5-4B28-BECE-BB7C6E64B7AD}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{BA290913-96D2-4E90-94A0-24EB75A98FC2}"
+      DTS:ObjectName="load_type"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">INCREMENTAL</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{8A75C6C4-55E6-436E-87BC-F14D5A1E08F5}"
+      DTS:ObjectName="pkg_name"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">pkg_dim_ship_method</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{2BABA9E6-6D68-42E6-95A9-76EEAC3AC36E}"
+      DTS:ObjectName="target_object"
+      DTS:Required="True">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">dim.ship_method</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F2DA612D-0692-4EE1-B9AC-3042993273FA}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="batch_id">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{90761779-500F-4D63-8225-305E7C5449F2}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="rows_inserted">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Close Audit Batch"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{B4C287FB-89BA-43F7-85F9-CA827CF8B8AC}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Close Audit Batch"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{D63A2D5A-BA33-409E-8AC2-BA5F46E96E12}"
+          SQLTask:SqlStatementSource="UPDATE etl.load_audit&#xA;         SET end_ts = SYSUTCDATETIME(),&#xA;&#x9;status = 'SUCCESS',&#xA;&#x9;rows_inserted = ?&#xA;WHERE batch_id = ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::rows_inserted"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::batch_id"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load dim_ship_method"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{17F1EE3F-AB0E-4B60-AE78-6C1178D9B4A4}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load dim_ship_method"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load dim_ship_method\Add batch id"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Add batch id"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load dim_ship_method\Add batch id.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load dim_ship_method\Add batch id.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load dim_ship_method\Add batch id.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Add batch id.Outputs[Derived Column Output].Columns[etl_batch_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load dim_ship_method\Add batch id.Outputs[Derived Column Output].Columns[etl_batch_id]"
+                      name="etl_batch_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">@[User::batch_id]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">@[User::batch_id]</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load dim_ship_method\Add batch id.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load dim_ship_method\Add batch id.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Add batch id.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load dim_ship_method\Add batch id.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Add batch id.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load dim_ship_method\Add batch id.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load dim_ship_method\Count inserted rows"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="Count inserted rows">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::rows_inserted</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Load dim_ship_method\Count inserted rows.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load dim_ship_method\Count inserted rows.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Load dim_ship_method\Count inserted rows.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load dim_ship_method\Destination dim_ship_method"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destination dim_ship_method"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dim].[ship_method]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load dim_ship_method\Destination dim_ship_method.Connections[OleDbConnection]"
+                  connectionManagerID="{D63A2D5A-BA33-409E-8AC2-BA5F46E96E12}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[oledb_aw_dw]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].Columns[etl_batch_id]"
+                      cachedDataType="i4"
+                      cachedName="etl_batch_id"
+                      externalMetadataColumnId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].ExternalColumns[etl_batch_id]"
+                      lineageId="Package\Load dim_ship_method\Add batch id.Outputs[Derived Column Output].Columns[etl_batch_id]" />
+                    <inputColumn
+                      refId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].Columns[ShipMethodID]"
+                      cachedDataType="i4"
+                      cachedName="ShipMethodID"
+                      externalMetadataColumnId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].ExternalColumns[ship_method_id]"
+                      lineageId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].Columns[ShipMethodID]" />
+                    <inputColumn
+                      refId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].Columns[ShipMethodName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ShipMethodName"
+                      externalMetadataColumnId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].ExternalColumns[ship_method_name]"
+                      lineageId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].Columns[ShipMethodName]" />
+                    <inputColumn
+                      refId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].Columns[ShipBase]"
+                      cachedDataType="cy"
+                      cachedName="ShipBase"
+                      externalMetadataColumnId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].ExternalColumns[ship_base_rate]"
+                      lineageId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].Columns[ShipBase]" />
+                    <inputColumn
+                      refId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].Columns[ShipRate]"
+                      cachedDataType="cy"
+                      cachedName="ShipRate"
+                      externalMetadataColumnId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].ExternalColumns[ship_rate]"
+                      lineageId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].Columns[ShipRate]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].ExternalColumns[ship_method_key]"
+                      dataType="i4"
+                      name="ship_method_key" />
+                    <externalMetadataColumn
+                      refId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].ExternalColumns[ship_method_id]"
+                      dataType="i4"
+                      name="ship_method_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].ExternalColumns[ship_method_name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ship_method_name" />
+                    <externalMetadataColumn
+                      refId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].ExternalColumns[ship_base_rate]"
+                      dataType="cy"
+                      name="ship_base_rate" />
+                    <externalMetadataColumn
+                      refId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].ExternalColumns[ship_rate]"
+                      dataType="cy"
+                      name="ship_rate" />
+                    <externalMetadataColumn
+                      refId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].ExternalColumns[etl_inserted_ts]"
+                      dataType="dbTimeStamp2"
+                      name="etl_inserted_ts" />
+                    <externalMetadataColumn
+                      refId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].ExternalColumns[etl_updated_ts]"
+                      dataType="dbTimeStamp2"
+                      name="etl_updated_ts" />
+                    <externalMetadataColumn
+                      refId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input].ExternalColumns[etl_batch_id]"
+                      dataType="i4"
+                      name="etl_batch_id" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load dim_ship_method\Destination dim_ship_method.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Destination dim_ship_method.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load dim_ship_method\Destination dim_ship_method.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Destination dim_ship_method.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load dim_ship_method\Destination dim_ship_method.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load dim_ship_method\Lookup existing ship method"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup existing ship method"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dim].[ship_method]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dim].[ship_method]) [refTable]
+where [refTable].[ship_method_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ship_method_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ship_method_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ship_method_name" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="ship_base_rate" dataType="DT_CY" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ship_rate" dataType="DT_CY" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="etl_inserted_ts" dataType="DT_DBTIMESTAMP2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="etl_updated_ts" dataType="DT_DBTIMESTAMP2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="etl_batch_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].Columns[ShipMethodID]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load dim_ship_method\Lookup existing ship method.Connections[OleDbConnection]"
+                  connectionManagerID="{D63A2D5A-BA33-409E-8AC2-BA5F46E96E12}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[oledb_aw_dw]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load dim_ship_method\Lookup existing ship method.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load dim_ship_method\Lookup existing ship method.Inputs[Lookup Input].Columns[ShipMethodID]"
+                      cachedDataType="i4"
+                      cachedName="ShipMethodID"
+                      lineageId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].Columns[ShipMethodID]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">ship_method_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load dim_ship_method\Lookup existing ship method.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load dim_ship_method\Lookup existing ship method.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Lookup existing ship method.Outputs[Lookup Match Output].Columns[ship_method_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load dim_ship_method\Lookup existing ship method.Outputs[Lookup Match Output].Columns[ship_method_key]"
+                      name="ship_method_key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">ship_method_key</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load dim_ship_method\Lookup existing ship method.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load dim_ship_method\Lookup existing ship method.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load dim_ship_method\Lookup existing ship method.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load dim_ship_method\Lookup existing ship method.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Lookup existing ship method.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load dim_ship_method\Lookup existing ship method.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Lookup existing ship method.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load dim_ship_method\Lookup existing ship method.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Source Purchasing_ShipMethod"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    ShipMethodID           AS ShipMethodID,
+    CAST(Name AS VARCHAR(50))    AS ShipMethodName,
+    ShipBase                    AS ShipBase,
+    ShipRate                 AS ShipRate
+FROM Purchasing.ShipMethod;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Connections[OleDbConnection]"
+                  connectionManagerID="{C7B9B887-4AF4-4EAE-B675-9FFC2FC8D481}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[oledb_aw_source]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].Columns[ShipMethodID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].ExternalColumns[ShipMethodID]"
+                      lineageId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].Columns[ShipMethodID]"
+                      name="ShipMethodID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].Columns[ShipMethodName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].ExternalColumns[ShipMethodName]"
+                      length="50"
+                      lineageId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].Columns[ShipMethodName]"
+                      name="ShipMethodName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].Columns[ShipBase]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].ExternalColumns[ShipBase]"
+                      lineageId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].Columns[ShipBase]"
+                      name="ShipBase"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].Columns[ShipRate]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].ExternalColumns[ShipRate]"
+                      lineageId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].Columns[ShipRate]"
+                      name="ShipRate"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].ExternalColumns[ShipMethodID]"
+                      dataType="i4"
+                      name="ShipMethodID" />
+                    <externalMetadataColumn
+                      refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].ExternalColumns[ShipMethodName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ShipMethodName" />
+                    <externalMetadataColumn
+                      refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].ExternalColumns[ShipBase]"
+                      dataType="cy"
+                      name="ShipBase" />
+                    <externalMetadataColumn
+                      refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output].ExternalColumns[ShipRate]"
+                      dataType="cy"
+                      name="ShipRate" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Error Output].Columns[ShipMethodID]"
+                      dataType="i4"
+                      lineageId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Error Output].Columns[ShipMethodID]"
+                      name="ShipMethodID" />
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Error Output].Columns[ShipMethodName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Error Output].Columns[ShipMethodName]"
+                      name="ShipMethodName" />
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Error Output].Columns[ShipBase]"
+                      dataType="cy"
+                      lineageId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Error Output].Columns[ShipBase]"
+                      name="ShipBase" />
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Error Output].Columns[ShipRate]"
+                      dataType="cy"
+                      lineageId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Error Output].Columns[ShipRate]"
+                      name="ShipRate" />
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load dim_ship_method.Paths[Derived Column Output]"
+              endId="Package\Load dim_ship_method\Count inserted rows.Inputs[Row Count Input 1]"
+              name="Derived Column Output"
+              startId="Package\Load dim_ship_method\Add batch id.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load dim_ship_method.Paths[Lookup No Match Output]"
+              endId="Package\Load dim_ship_method\Add batch id.Inputs[Derived Column Input]"
+              name="Lookup No Match Output"
+              startId="Package\Load dim_ship_method\Lookup existing ship method.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\Load dim_ship_method.Paths[OLE DB Source Output]"
+              endId="Package\Load dim_ship_method\Lookup existing ship method.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load dim_ship_method\Source Purchasing_ShipMethod.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Load dim_ship_method.Paths[Row Count Output 1]"
+              endId="Package\Load dim_ship_method\Destination dim_ship_method.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\Load dim_ship_method\Count inserted rows.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Open Audit Batch"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{64EB17A2-63B1-46F1-B374-FED25D4A8187}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Open Audit Batch"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{D63A2D5A-BA33-409E-8AC2-BA5F46E96E12}"
+          SQLTask:SqlStatementSource="INSERT INTO etl.load_audit (package_name, target_object, load_type)&#xA;OUTPUT INSERTED.batch_id&#xA;VALUES (?, ?, ?);"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::batch_id" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Package::pkg_name"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="$Package::target_object"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="$Package::load_type"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{E502E494-A46C-489D-B22A-2257C57DF513}"
+      DTS:From="Package\Open Audit Batch"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load dim_ship_method" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{418004EF-A4E9-4C9D-A9D6-2ECEB5A73181}"
+      DTS:From="Package\Load dim_ship_method"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Close Audit Batch" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="160.8,41.6"
+          Id="Package\Close Audit Batch"
+          TopLeft="82.4999954923989,179.399998752475" />
+        <NodeLayout
+          Size="186.4,41.6"
+          Id="Package\Load dim_ship_method"
+          TopLeft="74.9999959021808,82.3333327607976" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Open Audit Batch"
+          TopLeft="71.6666627509728,7.79999994575978" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="154.066662750973,49.3999999457598">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="14.133333151208,32.9333328150378"
+              Start="0,0"
+              End="14.133333151208,25.4333328150378">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.4666664075189" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.4666664075189"
+                    Point2="0,16.4666664075189"
+                    Point3="4,16.4666664075189" />
+                  <mssgle:LineSegment
+                    End="10.133333151208,16.4666664075189" />
+                  <mssgle:CubicBezierSegment
+                    Point1="10.133333151208,16.4666664075189"
+                    Point2="14.133333151208,16.4666664075189"
+                    Point3="14.133333151208,20.4666664075189" />
+                  <mssgle:LineSegment
+                    End="14.133333151208,25.4333328150378" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="165.54999569729,123.933332760798">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,55.4666659916774"
+              Start="0,0"
+              End="0,47.9666659916774">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,47.9666659916774" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load dim_ship_method">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="227.2,41.6"
+          Id="Package\Load dim_ship_method\Source Purchasing_ShipMethod"
+          TopLeft="107.999994399647,3.76666667872005" />
+        <NodeLayout
+          Size="210.4,41.6"
+          Id="Package\Load dim_ship_method\Lookup existing ship method"
+          TopLeft="117.999995492399,103.099999529918" />
+        <EdgeLayout
+          Id="Package\Load dim_ship_method.Paths[OLE DB Source Output]"
+          TopLeft="222.399994946023,45.3666666787201">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,57.733332851198"
+              Start="0,0"
+              End="0,50.233332851198">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.233332851198" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="136,41.6"
+          Id="Package\Load dim_ship_method\Add batch id"
+          TopLeft="137.999996038775,211.966665648156" />
+        <EdgeLayout
+          Id="Package\Load dim_ship_method.Paths[Lookup No Match Output]"
+          TopLeft="223.199995492399,144.699999529918">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-17.1999994536241,67.2666661182378"
+              Start="0,0"
+              End="-17.1999994536241,59.7666661182378">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.6333330591189" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.6333330591189"
+                    Point2="0,33.6333330591189"
+                    Point3="-4,33.6333330591189" />
+                  <mssgle:LineSegment
+                    End="-13.1999994536241,33.6333330591189" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-13.1999994536241,33.6333330591189"
+                    Point2="-17.1999994536241,33.6333330591189"
+                    Point3="-17.1999994536241,37.6333330591189" />
+                  <mssgle:LineSegment
+                    End="-17.1999994536241,59.7666661182378" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-64.4063864455621,38.6333330591189,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Load dim_ship_method\Count inserted rows"
+          TopLeft="142.999997404715,306.966665196154" />
+        <EdgeLayout
+          Id="Package\Load dim_ship_method.Paths[Derived Column Output]"
+          TopLeft="205.999996038775,253.566665648156">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="22.2000013659397,53.399999547998"
+              Start="0,0"
+              End="22.2000013659397,45.899999547998">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.699999773999" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.699999773999"
+                    Point2="0,26.699999773999"
+                    Point3="4,26.699999773999" />
+                  <mssgle:LineSegment
+                    End="18.2000013659397,26.699999773999" />
+                  <mssgle:CubicBezierSegment
+                    Point1="18.2000013659397,26.699999773999"
+                    Point2="22.2000013659397,26.699999773999"
+                    Point3="22.2000013659397,30.699999773999" />
+                  <mssgle:LineSegment
+                    End="22.2000013659397,45.899999547998" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="215.2,41.6"
+          Id="Package\Load dim_ship_method\Destination dim_ship_method"
+          TopLeft="142.999999043842,398.499998101592" />
+        <EdgeLayout
+          Id="Package\Load dim_ship_method.Paths[Row Count Output 1]"
+          TopLeft="228.199997404715,348.566665196154">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="22.4000016391277,49.9333329054384"
+              Start="0,0"
+              End="22.4000016391277,42.4333329054384">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.9666664527192" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.9666664527192"
+                    Point2="0,24.9666664527192"
+                    Point3="4,24.9666664527192" />
+                  <mssgle:LineSegment
+                    End="18.4000016391277,24.9666664527192" />
+                  <mssgle:CubicBezierSegment
+                    Point1="18.4000016391277,24.9666664527192"
+                    Point2="22.4000016391277,24.9666664527192"
+                    Point3="22.4000016391277,28.9666664527192" />
+                  <mssgle:LineSegment
+                    End="22.4000016391277,42.4333329054384" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load dim_ship_method\Source Purchasing_ShipMethod">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load dim_ship_method\Lookup existing ship method">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dim].[ship_method]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load dim_ship_method\Destination dim_ship_method">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

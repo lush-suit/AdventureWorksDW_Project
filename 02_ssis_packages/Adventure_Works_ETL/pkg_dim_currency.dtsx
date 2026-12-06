@@ -11,8 +11,8 @@
   DTS:LocaleID="2057"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="18"
-  DTS:VersionGUID="{8CF0921E-6FE6-4FA0-A596-8B775714D1AE}">
+  DTS:VersionBuild="21"
+  DTS:VersionGUID="{8466B8B1-57E5-4CBE-94E7-9E10957D75B2}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -137,6 +137,79 @@
                   refId="Package\Load dim_currency\Count inserted rows.Outputs[Row Count Output 1]"
                   name="Row Count Output 1"
                   synchronousInputId="Package\Load dim_currency\Count inserted rows.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load dim_currency\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load dim_currency\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load dim_currency\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load dim_currency\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load dim_currency\Derived Column.Outputs[Derived Column Output].Columns[etl_batch_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load dim_currency\Derived Column.Outputs[Derived Column Output].Columns[etl_batch_id]"
+                      name="etl_batch_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">@[User::batch_id]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">@[User::batch_id]</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load dim_currency\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load dim_currency\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load dim_currency\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load dim_currency\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load dim_currency\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load dim_currency\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
                   <externalMetadataColumns />
                 </output>
               </outputs>
@@ -605,8 +678,13 @@ FROM Sales.Currency;</property>
           </components>
           <paths>
             <path
-              refId="Package\Load dim_currency.Paths[Lookup No Match Output]"
+              refId="Package\Load dim_currency.Paths[Derived Column Output]"
               endId="Package\Load dim_currency\Count inserted rows.Inputs[Row Count Input 1]"
+              name="Derived Column Output"
+              startId="Package\Load dim_currency\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load dim_currency.Paths[Lookup No Match Output]"
+              endId="Package\Load dim_currency\Derived Column.Inputs[Derived Column Input]"
               name="Lookup No Match Output"
               startId="Package\Load dim_currency\Lookup existing currency.Outputs[Lookup No Match Output]" />
             <path
@@ -695,10 +773,6 @@ FROM Sales.Currency;</property>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="164.8,41.6"
-          Id="Package\Open Audit Batch"
-          TopLeft="71.6666627509728,7.79999994575978" />
-        <NodeLayout
           Size="160.8,41.6"
           Id="Package\Close Audit Batch"
           TopLeft="82.4999954923989,179.399998752475" />
@@ -706,6 +780,10 @@ FROM Sales.Currency;</property>
           Size="166.4,41.6"
           Id="Package\Load dim_currency"
           TopLeft="74.9999959021808,82.3333327607976" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Open Audit Batch"
+          TopLeft="71.6666627509728,7.79999994575978" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="156.133329326577,49.3999999457598">
@@ -757,7 +835,11 @@ FROM Sales.Currency;</property>
     design-time-name="Package\Load dim_currency">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="201.6,41.6"
+          Id="Package\Load dim_currency\Destination - dim_currency"
+          TopLeft="97.9999985396862,349.399995082815" />
         <NodeLayout
           Size="188.8,41.6"
           Id="Package\Load dim_currency\Source - SalesCurrency"
@@ -766,6 +848,32 @@ FROM Sales.Currency;</property>
           Size="193.6,41.6"
           Id="Package\Load dim_currency\Lookup existing currency"
           TopLeft="102.99999846518,94.9999985843897" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Load dim_currency\Count inserted rows"
+          TopLeft="117.166664953861,269.466663195425" />
+        <EdgeLayout
+          Id="Package\Load dim_currency.Paths[Row Count Output 1]"
+          TopLeft="200.583331746774,311.066663195425">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38.3333318873899"
+              Start="0,0"
+              End="0,30.8333318873899">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.8333318873899" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load dim_currency.Paths[OLE DB Source Output]"
           TopLeft="199.09999845773,45.5999999403953">
@@ -789,51 +897,47 @@ FROM Sales.Currency;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
-          Size="170.4,41.6"
-          Id="Package\Load dim_currency\Count inserted rows"
-          TopLeft="117.999998241663,200.999997004867" />
+          Size="152.8,41.6"
+          Id="Package\Load dim_currency\Derived Column"
+          TopLeft="123.833326867885,185.766665413115" />
         <EdgeLayout
           Id="Package\Load dim_currency.Paths[Lookup No Match Output]"
-          TopLeft="201.499998353422,136.59999858439">
+          TopLeft="200.016662666533,136.59999858439">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,64.3999984204769"
+              EndConnector="0,49.1666668287251"
               Start="0,0"
-              End="0,56.8999984204769">
+              End="0,41.6666668287251">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,56.8999984204769" />
+                    End="0,41.6666668287251" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-55.80638671875,22.6453117102385,111.6127734375,11.609375"
+              BoundingBox="-55.80638671875,15.0286459143625,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="201.6,41.6"
-          Id="Package\Load dim_currency\Destination - dim_currency"
-          TopLeft="97.9999985396862,312.999995335936" />
         <EdgeLayout
-          Id="Package\Load dim_currency.Paths[Row Count Output 1]"
-          TopLeft="200.999998390675,242.599997004867">
+          Id="Package\Load dim_currency.Paths[Derived Column Output]"
+          TopLeft="201.299995910873,227.366665413115">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,70.3999983310698"
+              EndConnector="0,42.0999977823102"
               Start="0,0"
-              End="0,62.8999983310698">
+              End="0,34.5999977823102">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,62.8999983310698" />
+                    End="0,34.5999977823102" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -845,6 +949,19 @@ FROM Sales.Currency;</property>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load dim_currency\Destination - dim_currency">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Load dim_currency\Source - SalesCurrency">
     <Properties>
@@ -869,23 +986,10 @@ FROM Sales.Currency;</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load dim_currency\Destination - dim_currency">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

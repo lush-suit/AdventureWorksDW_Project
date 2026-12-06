@@ -26,11 +26,12 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">MONIKA</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAM2xDEGaCaUqkUJfD6PrrsgAAAAACAAAAAAAQZgAAAAEAACAAAABKgehoBYh1tSrNW0op/Zexl2Bcj/3mlKLgrQDAHzP/RwAAAAAOgAAAAAIAACAAAADV87rPQ4osxKjs4jDTNAyAn/bzeuSG4U3auhJUZqzOGZAAAAAOp5H3+RMni7o+QsCR1nAoq/tCesJ78H2CDixVnIS9N/cbvh8eY11e7bIVw3MQNpr7JBz+JxGCfB0Z9QG4a+dyKSOZUZqKE//xBra/tZoFyKEVPy5T/PlUNVvOX1TBx4Rv7zOdFnkbjSqTI+NvdkeZkGcITj3okdBJ6X3Aa/KzofKpAeEW1bLkr6m5YBGyqfBAAAAAgBw4XKmg4oGRLeEig+R3/DJKZ1UNP9321FY4aTI3KVO4ICb7abmeg2Zik0sgENXS5qu6+g4XqpSasGxNXC6cJw==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA7qERAo78KE2NRdWA8Z48ogAAAAACAAAAAAAQZgAAAAEAACAAAABV0Ll7aq+9pJc0AqYaAhEUYiSCLY4aq3bJGCxQ2SejAwAAAAAOgAAAAAIAACAAAADKh7vsVupx3/1UmnBz1Y/d4QbN0KfAcp+XmAA6e+RYGZAAAAA1DHH9fP4U/1drH09cB3l8udawJ1QNsyTrG/rBEB3vYIJfPCAFdfcjJRtNvTv9AsMeiGIhZd6hwhJ6hI5LWPmFSGjoDunwLTFJukr7zFp3RS2p3rEbHOuDWwPrRylRsQL6haR7qN3O/yAZfOPEdPzLcu461ijntHgjkHdhAuuFHpm7eLvuruAhBVaHC0JyLzVAAAAAsT4UIJOYCBgLWyvYxkBakqn/t30PEGBXYKfYdl3iHNlp5OoB+60UTmz/E+L+suYU7MW7Blvn2z/sI4U1rm5eTg==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
           <SSIS:Package SSIS:Name="pkg_dim_currency.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="pkg_dim_ship_method.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="oledb_aw_source.conmgr" />
@@ -391,6 +392,66 @@
                     <SSIS:Property SSIS:Name="Required">1</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Value">dim.currency</SSIS:Property>
+                    <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+                  </SSIS:Properties>
+                </SSIS:Parameter>
+              </SSIS:Parameters>
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="pkg_dim_ship_method.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{7CF4E96E-9231-4A77-831D-50D2913455D5}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">Package</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">24</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{93E4CA24-B0A5-4B28-BECE-BB7C6E64B7AD}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters>
+                <SSIS:Parameter SSIS:Name="load_type">
+                  <SSIS:Properties>
+                    <SSIS:Property SSIS:Name="ID">{BA290913-96D2-4E90-94A0-24EB75A98FC2}</SSIS:Property>
+                    <SSIS:Property SSIS:Name="CreationName">
+                    </SSIS:Property>
+                    <SSIS:Property SSIS:Name="Description">
+                    </SSIS:Property>
+                    <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Required">1</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">INCREMENTAL</SSIS:Property>
+                    <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+                  </SSIS:Properties>
+                </SSIS:Parameter>
+                <SSIS:Parameter SSIS:Name="pkg_name">
+                  <SSIS:Properties>
+                    <SSIS:Property SSIS:Name="ID">{8A75C6C4-55E6-436E-87BC-F14D5A1E08F5}</SSIS:Property>
+                    <SSIS:Property SSIS:Name="CreationName">
+                    </SSIS:Property>
+                    <SSIS:Property SSIS:Name="Description">
+                    </SSIS:Property>
+                    <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Required">1</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">pkg_dim_ship_method</SSIS:Property>
+                    <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+                  </SSIS:Properties>
+                </SSIS:Parameter>
+                <SSIS:Parameter SSIS:Name="target_object">
+                  <SSIS:Properties>
+                    <SSIS:Property SSIS:Name="ID">{2BABA9E6-6D68-42E6-95A9-76EEAC3AC36E}</SSIS:Property>
+                    <SSIS:Property SSIS:Name="CreationName">
+                    </SSIS:Property>
+                    <SSIS:Property SSIS:Name="Description">
+                    </SSIS:Property>
+                    <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Required">1</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">dim.ship_method</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
