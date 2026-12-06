@@ -140,3 +140,5 @@ ShipMethod  	2
 Vendor	        86
 Product (Sales)	266
 Product (PO)	265
+
+dim_vendor: 104 vendors exist in Purchasing.Vendor, but only 86 appear on purchase orders, so 18 dimension rows will have no fact activity. Credit rating is heavily skewed (84 Superior, 9 Excellent, 7 Above Average, 2 Average, 2 Below Average), which limits its value for analysis. Vendor quality analysis will rely on received/rejected quantities from fact_po_line instead.
