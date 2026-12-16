@@ -141,4 +141,26 @@ Vendor	        86
 Product (Sales)	266
 Product (PO)	265
 
-dim_vendor: 104 vendors exist in Purchasing.Vendor, but only 86 appear on purchase orders, so 18 dimension rows will have no fact activity. Credit rating is heavily skewed (84 Superior, 9 Excellent, 7 Above Average, 2 Average, 2 Below Average), which limits its value for analysis. Vendor quality analysis will rely on received/rejected quantities from fact_po_line instead.
+dim_vendor: 104 vendors exist in Purchasing.Vendor, but only 86 appear on 
+purchase orders, so 18 dimension rows will have no fact activity. Credit 
+rating is heavily skewed (84 Superior, 9 Excellent, 7 Above Average, 
+2 Average, 2 Below Average), which limits its value for analysis. Vendor
+quality analysis will rely on received/rejected quantities from fact_po_line
+instead.
+
+PO status mix: 3,689 Complete (92%), 225 Pending, 12 Approved, 86 Rejected. 
+237 POs are genuinely open, so the PO lifecycle accumulating snapshot has real
+in-flight records and does not need simulation. 
+[Add: whether open POs carry populated ship dates, and the resulting milestone rule.]
+
+### PO ShipDate semantics
+All 4,012 POs carry a ShipDate, including 225 Pending and 86 Rejected.
+Lag is a fixed offset per status (9 days; 25 for Approved) with zero
+variance. ShipDate is therefore a system-generated planned date, not an
+actual shipment event.
+
+**Modelling implication:** the PO lifecycle snapshot recognises the ship
+milestone only for Complete POs. Pending/Approved map to the "Not Yet"
+sentinel (-1); Rejected map to a new "Not Applicable" sentinel (-3).
+Loading ShipDate unconditionally would misreport 311 unshipped POs as
+shipped.
