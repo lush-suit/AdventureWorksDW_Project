@@ -4,8 +4,9 @@ GO
 -- Sentinel rows FIRST so nothing ever accidentally inserts before them
 INSERT INTO dim.date (date_key, full_date, day_name, month_name, quarter_name, year_number)
 VALUES
-    (-1, NULL, 'Not Yet',  'Not Yet',  'NA', NULL),   -- for accumulating snapshots
-    (-2, NULL, 'Unknown',  'Unknown',  'NA', NULL);   -- for missing/bad dates
+    (-1, NULL, 'Not Yet',  'Not Yet',  'NA', NULL),   -- milestone expected, not yet reached
+    (-2, NULL, 'Unknown',  'Unknown',  'NA', NULL),   -- for missing/bad source data
+    (-3, NULL, 'Not Applicable', 'Not Applicable', 'NA', NULL);   -- milestone will never occur
 
 -- Set English first day of week to Monday for ISO weekday numbering
 SET DATEFIRST 1;
