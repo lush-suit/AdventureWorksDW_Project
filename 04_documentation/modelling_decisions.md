@@ -74,6 +74,23 @@ matches every source row to existing dim row and routes to (currently
 disconnected) Match output, which is discarded. SUCCESS audit row still
 written with rows_inserted=0.
 
+### Junk and status dimensions
+dim.junk_order_status combines Sales order status (6 values) and the
+online-order flag (2 values) into a 12-row Cartesian product plus sentinel.
+RevisionNumber was considered and excluded: it is an unbounded edit counter,
+not a low-cardinality flag, so it is retained as a degenerate attribute on
+the fact. All combinations are pre-generated (not just those present in the
+source) so that simulated in-flight statuses in Phase 5 resolve without
+dimension changes.
+
+Keys are deterministic (status_code * 10 + online_flag) rather than IDENTITY,
+so a rebuild preserves key meaning for existing fact rows.
+
+Static reference dimensions (junk_order_status, po_status) are deployed by
+idempotent SQL scripts rather than SSIS packages: they have no operational
+source, and an ETL package would add moving parts without value. Their rows
+carry NULL etl_batch_id, consistent with DDL-created sentinel rows.
+
 ### USD sentinel deduplication
 dim.currency includes a USD sentinel at key=-2 representing "default
 currency, no FX row". Lookup pattern correctly deduplicates source
