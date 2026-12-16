@@ -96,3 +96,10 @@ dim.currency includes a USD sentinel at key=-2 representing "default
 currency, no FX row". Lookup pattern correctly deduplicates source
 USD against this sentinel without violating the unique constraint —
 proven on first load (104 rows inserted from 105 source rows).
+
+### Third date sentinel: Not Applicable (-3)
+Added after PO profiling. Three distinct meanings for a missing milestone:
+-1 Not Yet (expected, still pending), -2 Unknown (bad or missing source
+data), -3 Not Applicable (will never occur, e.g. ship date of a rejected
+PO). Conflating these would inflate open-pipeline counts and hide data
+quality issues.
